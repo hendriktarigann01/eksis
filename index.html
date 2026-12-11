@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Navigasi -->
+    <header class="navbar">
+      <h1>Hendrik</h1>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#hero">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="#skills">Skills</a>
+        </li>
+        <li class="nav-item">
+          <a href="#projects">Projects</a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact">Contact</a>
+        </li>
+      </ul>
+      <div class="nav-icons">
+        <i id="theme-icon" class="fa-solid fa-moon"></i>
+        <button class="menu-btn" type="button">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="container">
+      <!-- Hero Section -->
+      <section id="hero" class="hero">
+        <div class="hero-text">
+          <h1>Hendrik Tarigan</h1>
+          <p>
+            Welcome to my portfolio website! I am a passionate web developer
+            with experience in creating responsive and user-friendly websites.
+            Explore my work and feel free to get in touch!
+          </p>
+        </div>
+        <img src="profile.webp" alt="Profile Image" />
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="skills">
+        <h2>Skills</h2>
+        <div class="skills-list">
+          <p>HTML</p>
+          <p>CSS</p>
+          <p>JavaScript</p>
+          <p>React</p>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="projects">
+        <h2>Projects</h2>
+        <div class="project-list">
+          <div class="project-item">
+            <p class="project-title">Project 1: Portfolio Website</p>
+            <p class="project-description">
+              A responsive portfolio website showcasing my work and skills.
+            </p>
+          </div>
+          <div class="project-item">
+            <p class="project-title">Project 2: E-commerce Platform</p>
+            <p class="project-description">
+              A full-featured e-commerce platform for online shopping.
+            </p>
+          </div>
+          <div class="project-item">
+            <p class="project-title">Project 3: Blogging Application</p>
+            <p class="project-description">
+              A simple yet powerful blogging application for content creation.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <h3>Contact Me</h3>
+        <div class="contact-container">
+          <form id="contact-form" class="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+            <input
+              type="tel"
+              id="phone"
+              placeholder="Your Phone Number"
+              required
+              minlength="10"
+              maxlength="13"
+            />
+            <textarea
+              id="message"
+              placeholder="Your Message"
+              required
+            ></textarea>
+            <button type="submit" id="submit-btn">Send Message</button>
+          </form>
+
+          <div class="guestbook-container">
+            <h3>Recent Messages</h3>
+            <div id="message-list" class="messages-list">
+              <!-- Messages will be dynamically loaded here -->
+              <p class="loading-text">Loading messages...</p>
+            </div>
+          </div>
+        </div>
+        <div id="contact-alert" class="contact-alert" style="display: none"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 My Website. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
