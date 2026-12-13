@@ -3,129 +3,510 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta
+      name="description"
+      content="Hendrik Tarigan — Web Developer Portfolio featuring responsive interfaces, modern frontend skills, and Supabase integration."
+    />
+    <title>Hendrik Tarigan — Portfolio</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+    <!-- Google Fonts: Inter (Display 700-900) & Figtree (Body 400-700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Font Awesome Icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
-    <!-- Navigasi -->
-    <header class="navbar">
-      <h1>Hendrik</h1>
-      <ul class="nav-list">
-        <li class="nav-item">
-          <a href="#hero">Home</a>
-        </li>
-        <li class="nav-item">
-          <a href="#skills">Skills</a>
-        </li>
-        <li class="nav-item">
-          <a href="#projects">Projects</a>
-        </li>
-        <li class="nav-item">
-          <a href="#contact">Contact</a>
-        </li>
-      </ul>
-      <div class="nav-icons">
-        <i id="theme-icon" class="fa-solid fa-moon"></i>
-        <button class="menu-btn" type="button">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- 1. Editorial Header & Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="container">
+        <nav class="navbar" aria-label="Main Navigation">
+          <a href="#hero" class="brand" aria-label="Hendrik Tarigan Home">
+            <svg
+              class="brand-logo"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect
+                x="1.5"
+                y="1.5"
+                width="37"
+                height="37"
+                rx="9"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M11 12V28M11 20H19M19 12V28"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M23 13.5H31M27 13.5V28"
+                stroke="var(--primary)"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </a>
+
+          <ul class="nav-list" id="nav-list">
+            <li class="nav-item">
+              <a href="#hero" class="nav-link">
+                <span class="nav-roll">
+                  <span>Home</span>
+                  <span aria-hidden="true">Home</span>
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#skills" class="nav-link">
+                <span class="nav-roll">
+                  <span>Skills</span>
+                  <span aria-hidden="true">Skills</span>
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#projects" class="nav-link">
+                <span class="nav-roll">
+                  <span>Projects</span>
+                  <span aria-hidden="true">Projects</span>
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#contact" class="nav-link">
+                <span class="nav-roll">
+                  <span>Contact</span>
+                  <span aria-hidden="true">Contact</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-icons">
+            <button
+              id="theme-toggle"
+              class="theme-toggle-btn"
+              type="button"
+              aria-label="Toggle dark mode"
+              title="Toggle dark mode"
+            >
+              <i id="theme-icon" class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+
+            <a href="#contact" class="ink-btn ink-btn--diagonal nav-cta">
+              <span class="ink-btn__label">Contact</span>
+              <span class="ink-btn__mark" aria-hidden="true">
+                <svg
+                  class="ink-btn__arrow ink-btn__arrow--out"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+                <svg
+                  class="ink-btn__arrow ink-btn__arrow--in"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </span>
+            </a>
+
+            <button
+              class="menu-btn"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="nav-list"
+            >
+              <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+          </div>
+        </nav>
       </div>
     </header>
 
-    <!-- Content -->
-    <main class="container">
-      <!-- Hero Section -->
-      <section id="hero" class="hero">
-        <div class="hero-text">
-          <h1>Test Branch Baru</h1>
-          <p>
-            Welcome to my portfolio website! I am a passionate web developer
-            with experience in creating responsive and user-friendly websites.
-            Explore my work and feel free to get in touch!
-          </p>
+    <!-- Main Content -->
+    <main id="main-content">
+      <!-- 2. Hero Section (Simplified Elias-Inspired Composition) -->
+      <section id="hero" class="hero" aria-label="Introduction">
+        <div class="container hero-stage" id="hero-stage">
+          <!-- Stacked Giant Name: Same Size, Same Color (#2563eb), TARIGAN Outlined -->
+          <div class="hero-name-first-wrap" data-parallax="first">
+            <h1 class="hero-display">
+              <span class="sr-only">Hendrik Tarigan</span>
+              <span
+                class="hero-word hero-word--first"
+                data-split="below"
+                aria-hidden="true"
+                >HENDRIK</span
+              >
+            </h1>
+          </div>
+
+          <div
+            class="hero-name-last-wrap"
+            data-parallax="last"
+            aria-hidden="true"
+          >
+            <span class="hero-word hero-word--last" data-split="above"
+              >TARIGAN</span
+            >
+          </div>
+
+          <!-- Left Column: Concise Bio & Primary CTA -->
+          <div class="hero-intro">
+            <p class="hero-role">Web Developer</p>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p class="hero-description">
+              Passionate web developer crafting responsive, user-friendly
+              websites with modern frontend craft and cloud databases.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="ink-btn">
+                <span class="ink-btn__label">Explore Work</span>
+                <span class="ink-btn__mark" aria-hidden="true">
+                  <svg
+                    class="ink-btn__arrow ink-btn__arrow--out"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                  <svg
+                    class="ink-btn__arrow ink-btn__arrow--in"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </a>
+
+              <a href="#contact" class="editorial-link hero-secondary-link">
+                Get in touch <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right/Center Column: Studio Portrait -->
+          <div class="hero-portrait-col" data-parallax="portrait">
+            <div class="portrait-plinth" aria-hidden="true"></div>
+            <figure class="portrait-frame">
+              <img
+                src="profile.webp"
+                alt="Portrait of Hendrik Tarigan"
+                width="432"
+                height="432"
+                class="portrait-img"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </figure>
+          </div>
         </div>
-        <img src="profile.webp" alt="Profile Image" />
       </section>
 
-      <!-- Skills Section -->
-      <section id="skills" class="skills">
-        <h2>Skills</h2>
-        <div class="skills-list">
-          <p>HTML</p>
-          <p>CSS</p>
-          <p>JavaScript</p>
-          <p>React</p>
+      <!-- 3. Skills Section -->
+      <section id="skills" class="section section-alt reveal-section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Skills</h2>
+            <p class="section-subtitle">
+              Core technologies I use to design and build fast, accessible web
+              interfaces.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-card">
+              <h3>HTML</h3>
+              <p>
+                Semantic document structure, accessible landmarks, and clean
+                SEO-ready markup.
+              </p>
+            </article>
+
+            <article class="skill-card">
+              <h3>CSS</h3>
+              <p>
+                Responsive layouts with Flexbox &amp; Grid, custom properties,
+                and fluid typography.
+              </p>
+            </article>
+
+            <article class="skill-card">
+              <h3>JavaScript</h3>
+              <p>
+                Interactive DOM behavior, form validation, and asynchronous API
+                integrations.
+              </p>
+            </article>
+
+            <article class="skill-card">
+              <h3>React</h3>
+              <p>
+                Component-driven UI architecture, state management, and reusable
+                design patterns.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Projects Section -->
-      <section id="projects" class="projects">
-        <h2>Projects</h2>
-        <div class="project-list">
-          <div class="project-item">
-            <p class="project-title">Project 1: Portfolio Website</p>
-            <p class="project-description">
-              A responsive portfolio website showcasing my work and skills.
+      <!-- 4. Projects Section -->
+      <section id="projects" class="section reveal-section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Projects</h2>
+            <p class="section-subtitle">
+              Selected builds spanning personal branding, online commerce, and
+              content publishing.
             </p>
           </div>
-          <div class="project-item">
-            <p class="project-title">Project 2: E-commerce Platform</p>
-            <p class="project-description">
-              A full-featured e-commerce platform for online shopping.
-            </p>
-          </div>
-          <div class="project-item">
-            <p class="project-title">Project 3: Blogging Application</p>
-            <p class="project-description">
-              A simple yet powerful blogging application for content creation.
-            </p>
+
+          <!-- Featured Project -->
+          <article class="project-featured">
+            <div class="project-featured-content">
+              <h3>Portfolio Website</h3>
+              <p class="project-meta">Featured Project</p>
+              <p>
+                A responsive portfolio website showcasing my work and skills,
+                built with an editorial layout, persistent dark mode, and a live
+                Supabase-backed guestbook.
+              </p>
+              <div class="tag-group">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Supabase</span>
+              </div>
+            </div>
+
+            <div
+              class="project-schematic"
+              data-ui
+              aria-label="Portfolio architecture flow"
+            >
+              <div class="schematic-flow">
+                <div class="schematic-node">
+                  <span class="schematic-node-title">Frontend Client</span>
+                  <span class="schematic-node-sub">HTML · CSS · JavaScript</span>
+                </div>
+                <div class="schematic-arrow" aria-hidden="true">
+                  <span class="schematic-line"></span>
+                  <span class="schematic-protocol">Supabase JS SDK</span>
+                </div>
+                <div class="schematic-node schematic-node--accent">
+                  <span class="schematic-node-title">Supabase Database</span>
+                  <span class="schematic-node-sub">messages table · live sync</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Secondary Projects -->
+          <div class="projects-grid">
+            <article class="project-card">
+              <h3>E-commerce Platform</h3>
+              <p class="project-meta">Web Application</p>
+              <p>
+                A full-featured e-commerce platform for online shopping with
+                clear product browsing, cart flows, and responsive checkout
+                layouts.
+              </p>
+              <div class="tag-group">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">CSS</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <h3>Blogging Application</h3>
+              <p class="project-meta">Content Platform</p>
+              <p>
+                A simple yet powerful blogging application for content creation,
+                focused on clean typography and effortless reading.
+              </p>
+              <div class="tag-group">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="contact">
-        <h3>Contact Me</h3>
-        <div class="contact-container">
-          <form id="contact-form" class="contact-form">
-            <input type="text" id="name" placeholder="Your Name" required />
-            <input type="email" id="email" placeholder="Your Email" required />
-            <input
-              type="tel"
-              id="phone"
-              placeholder="Your Phone Number"
-              required
-              minlength="10"
-              maxlength="13"
-            />
-            <textarea
-              id="message"
-              placeholder="Your Message"
-              required
-            ></textarea>
-            <button type="submit" id="submit-btn">Send Message</button>
-          </form>
+      <!-- 5. Contact & Guestbook Section -->
+      <section id="contact" class="section section-alt reveal-section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Contact Me</h2>
+            <p class="section-subtitle">
+              Send a message or leave a note in the live guestbook below.
+            </p>
+          </div>
 
-          <div class="guestbook-container">
-            <h3>Recent Messages</h3>
-            <div id="message-list" class="messages-list">
-              <!-- Messages will be dynamically loaded here -->
-              <p class="loading-text">Loading messages...</p>
+          <div
+            id="contact-alert"
+            class="contact-alert"
+            role="alert"
+            aria-live="polite"
+            hidden
+          ></div>
+
+          <div class="contact-container">
+            <form id="contact-form" class="contact-form">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Your Name"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="Your Email"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  placeholder="Your Phone Number"
+                  autocomplete="tel"
+                  required
+                  minlength="10"
+                  maxlength="13"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  placeholder="Your Message"
+                  rows="4"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" id="submit-btn" class="btn-primary">
+                Send Message
+              </button>
+            </form>
+
+            <div class="guestbook-container">
+              <div class="guestbook-head">
+                <h3>Recent Messages</h3>
+                <p class="guestbook-note">
+                  Synced with Supabase Cloud in real time.
+                </p>
+              </div>
+              <div id="message-list" class="messages-list">
+                <!-- Messages will be dynamically loaded here -->
+                <p class="loading-text">Loading messages...</p>
+              </div>
             </div>
           </div>
         </div>
-        <div id="contact-alert" class="contact-alert" style="display: none"></div>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-      <p>&copy; 2026 Hendrik Tarigan. All rights reserved.</p>
+    <!-- 6. Minimal Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-row">
+          <p class="footer-meta">
+            &copy; 2026 Hendrik Tarigan. All rights reserved.
+          </p>
+
+          <div class="footer-links">
+            <a
+              href="https://github.com/hendriktarigann01"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-icon-link"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/muhammad-hendrik-tarigan-bbb7562a1/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-icon-link"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://www.htsolution.my.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-icon-link"
+              aria-label="Website Portofolio"
+              title="htsolution.my.id"
+            >
+              <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            </a>
+            <a href="#hero" class="editorial-link footer-back-top">
+              Back to top &uarr;
+            </a>
+          </div>
+        </div>
+      </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
